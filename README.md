@@ -202,7 +202,7 @@ in `dashboards/`, so GitHub Pages can serve them directly without a build step.
 Both pages link to the Utilities dashboard.
 
 The lab dashboard contains 75 markers and 522 measurements. TitanLog contains the
-correct workout backup: 267 sessions, including 147 completed and 120 abandoned,
+November 28, 2026 workout backup: 165 completed sessions,
 plus exercise progress, saved record entries, body data, and templates. Their data
 files are part of this public repository and site, as explicitly approved by the owner.
 
