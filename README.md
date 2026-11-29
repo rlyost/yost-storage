@@ -125,6 +125,7 @@ The landing-page menu links to:
 - [YostNotes App](https://app.yostnotes.com/)
 - [Yostprompter](https://yostprompter.com)
 - [The Gateway](https://www.yost.group/apps/gateway_app.html)
+- [The Sheepdog](https://thesheepdog.net/)
 - [Citadel Money](https://app.citadel-map.com)
 - [Ballot](https://runballot.com/)
 - [Team Space](https://app.rakazo.com/app/cmvlnokuptm1ik3n73y5fsxmg)
