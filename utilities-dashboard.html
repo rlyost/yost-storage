@@ -42,7 +42,7 @@ footer{max-width:1200px;margin:0 auto;padding:10px 20px 40px;color:var(--mute);f
 <body>
 <header>
   <h1>Utilities Dashboard</h1>
-  <p>Household · Prepared by Dexter (utilities assistant) · Data as of Fri 2026-11-27, 2:50 AM Pacific</p>
+  <p>Household · Prepared by Dexter (utilities assistant) · Data as of Tue 2026-12-01, 3:45 AM Pacific</p>
 </header>
 <main>
 
@@ -54,6 +54,9 @@ footer{max-width:1200px;margin:0 auto;padding:10px 20px 40px;color:var(--mute);f
     <tr><td><b>Cal Water bill $146.44</b>, due Mon 2026-11-16</td>
         <td><span class="tag ok">Paid</span> Paid in full on 2026-11-16 (Cal Water confirmation)</td>
         <td>Resolved. Autopay is capped at $150; bills over $150 will still be flagged.</td></tr>
+    <tr><td><b>Comcast Office up $13.83/mo</b> to $292.30 (statement 2026-11-27, was $278.47)</td>
+        <td><span class="tag warn">Check</span> No notice and no reason given. Autopay covers it (due 2026-12-19). About $166/yr more.</td>
+        <td>Check line items in Comcast My Account, then ask the account manager to reverse it.</td></tr>
     <tr><td><b>Due dates</b></td><td><span class="tag ok">Covered</span></td><td>All open bills are on autopay. Nothing to pay by hand.</td></tr>
     <tr><td><b>Electric rate plan</b></td><td><span class="tag ok">Cheapest</span></td><td>E-TOU-D is still the cheapest plan you qualify for. Re-check after a rate change, new season (summer 2027-06-01), or new data.</td></tr>
   </table>
@@ -62,10 +65,10 @@ footer{max-width:1200px;margin:0 auto;padding:10px 20px 40px;color:var(--mute);f
 <!-- KPIs -->
 <section>
 <div class="grid g4">
-  <div class="card kpi"><div class="l">Open bills (all autopay)</div><div class="v" id="k-open"></div><div class="s">2 Comcast, propane budget, GreenWaste</div></div>
+  <div class="card kpi"><div class="l">Open bills (all autopay)</div><div class="v" id="k-open"></div><div class="s">2 Comcast, PG&amp;E, propane tank fee</div></div>
   <div class="card kpi"><div class="l">Electricity, last 12 months</div><div class="v" id="k-kwh"></div><div class="s" id="k-kwh-s"></div></div>
   <div class="card kpi"><div class="l">Electric cost (PG&amp;E estimate in export)</div><div class="v" id="k-cost"></div><div class="s">2025-10-23 to 2026-10-22. Not a bill total.</div></div>
-  <div class="card kpi"><div class="l">Internet, monthly (latest statements)</div><div class="v">$583.92</div><div class="s">Comcast Office $278.47 + Site 2 $305.45</div></div>
+  <div class="card kpi"><div class="l">Internet, monthly (latest statements)</div><div class="v">$597.75</div><div class="s">Comcast Office $292.30 + Site 2 $305.45</div></div>
 </div>
 </section>
 
@@ -76,10 +79,10 @@ footer{max-width:1200px;margin:0 auto;padding:10px 20px 40px;color:var(--mute);f
 <table>
   <tr><th>Provider</th><th>Account</th><th>Statement</th><th class="n">Amount</th><th>Due</th><th>Autopay</th><th>Compared with</th></tr>
   <tr><td>California Water Service</td><td>Home</td><td>2026-10-28</td><td class="n">$146.44</td><td>2026-11-16 (paid in full 2026-11-16)</td><td><span class="tag ok">Yes</span></td><td><span class="tag ok">Explained</span> ~$6 carry-over from $150 autopay cap</td></tr>
-  <tr><td>Comcast Business</td><td>Office</td><td>2026-10-27</td><td class="n">$278.47</td><td>2026-11-19</td><td><span class="tag ok">Yes</span></td><td class="mute">No prior bills on file yet</td></tr>
+  <tr><td>Comcast Business</td><td>Office</td><td>2026-11-27</td><td class="n">$292.30</td><td>2026-12-19</td><td><span class="tag ok">Yes</span></td><td><span class="tag warn">Up 5%</span> +$13.83 vs. $278.47 (2026-10-27), no reason stated</td></tr>
   <tr><td>Comcast Business</td><td>Site 2</td><td>2026-11-14</td><td class="n">$305.45</td><td>2026-12-06</td><td><span class="tag ok">Yes</span></td><td><span class="tag ok">Normal</span> Same as prior statement ($305.45, 2026-10-14)</td></tr>
   <tr><td>Superior Plus Energy (propane, level budget plan)</td><td>—</td><td>2026-11-01</td><td class="n">$295.00</td><td>2026-11-20</td><td><span class="tag ok">Yes</span></td><td><span class="tag ok">Normal</span> Budget payment unchanged from Oct ($295); no delivery this period</td></tr>
-  <tr><td>Patriot Mobile (cell)</td><td>—</td><td>2026-11-24</td><td class="n">$229.44</td><td>2026-11-29</td><td><span class="tag ok">Yes</span></td><td><span class="tag ok">Normal</span> Same as prior statement ($229.44, 2026-10-24)</td></tr>
+  <tr><td>Patriot Mobile (cell)</td><td>—</td><td>2026-11-24</td><td class="n">$229.44</td><td>2026-11-29 (autopay paid 2026-11-29)</td><td><span class="tag ok">Yes</span></td><td><span class="tag ok">Normal</span> Same as prior statement ($229.44, 2026-10-24)</td></tr>
   <tr><td>GreenWaste Recovery (trash, quarterly)</td><td>—</td><td>2026-11-01</td><td class="n">$457.16</td><td>Autopay ~2026-11-10</td><td><span class="tag ok">Yes</span></td><td><span class="tag ok">Lower</span> ~35% below prior quarter ($697.92, 2026-08-01)</td></tr>
   <tr><td>PG&amp;E (electric delivery) / Peninsula Clean Energy</td><td>Home</td><td>2026-11-18</td><td class="n">$400.21</td><td>2026-12-07 (autopay scheduled 2026-12-07)</td><td><span class="tag ok">Yes</span></td><td><span class="tag ok">Lower</span> ~12% below prior bill ($454.61, 2026-10-17)</td></tr>
 </table>
@@ -120,7 +123,7 @@ footer{max-width:1200px;margin:0 auto;padding:10px 20px 40px;color:var(--mute);f
     <h2>Contracts (signed 2025-03-04, term 2025-04-01 to 2028-03-31)</h2>
     <table>
       <tr><th>Site</th><th>Service</th><th class="n">Contract monthly</th><th class="n">Latest bill</th></tr>
-      <tr><td>Office</td><td>Business Internet Performance (500 Mbps), SecurityEdge, 1 Mobility Voice line</td><td class="n">$204.94</td><td class="n">$278.47</td></tr>
+      <tr><td>Office</td><td>Business Internet Performance (500 Mbps), SecurityEdge, 1 Mobility Voice line</td><td class="n">$204.94</td><td class="n">$292.30</td></tr>
       <tr><td>Site 2</td><td>Business Internet Advanced (800 Mbps) + Premium Speed Upgrade, SecurityEdge, Connection Pro, 1 Mobility Voice line</td><td class="n">$249.94</td><td class="n">$305.45</td></tr>
     </table>
     <p class="mute">Contract monthly = promo package + equipment at signing. Package promo ran months 1–12, then steps up; the contracts include $20 yearly increases. Latest bills also include taxes, fees and any mobile lines.</p>
@@ -154,6 +157,7 @@ footer{max-width:1200px;margin:0 auto;padding:10px 20px 40px;color:var(--mute);f
       <tr><th>Statement</th><th class="n">Budget payment</th><th class="n">Gallons delivered</th><th class="n">Price/gal</th><th class="n">Account balance</th></tr>
       <tr><td>2026-11-01</td><td class="n">$295.00</td><td class="n">0</td><td class="n">—</td><td class="n">$3,427.29 credit</td></tr>
     </table>
+    <p>Separate invoice 2026-11-25: <b>$85.00 Vapor Agreement Fee</b> (recurring tank charge), due 2026-12-25, marked "Please Do Not Pay" with autopay on account. Not a fuel charge and not a budget change.</p>
     <p class="mute">Superior Plus raised its Fuel Recovery Fee by about $6 per delivery, effective 2026-11-01 (notice 2026-11-04); it shows as a separate line on delivery bills. The propane price itself is not changed by this notice. No delivery between the Oct and Nov statements, so no price per gallon yet. Deliveries are irregular and heavier in winter. I flag only a budget change, a true-up/catch-up balance, or a price jump over 20%.</p>
   </div>
   <div class="card">
@@ -161,7 +165,7 @@ footer{max-width:1200px;margin:0 auto;padding:10px 20px 40px;color:var(--mute);f
     <p>Autopay is active.</p>
     <table>
       <tr><th>Statement</th><th class="n">Amount</th><th>Due</th><th>Autopay</th></tr>
-      <tr><td>2026-11-24</td><td class="n">$229.44</td><td>2026-11-29</td><td><span class="tag ok">Yes</span></td></tr>
+      <tr><td>2026-11-24</td><td class="n">$229.44</td><td>2026-11-29 (paid by autopay)</td><td><span class="tag ok">Yes</span></td></tr>
       <tr><td>2026-10-24</td><td class="n">$229.44</td><td>2026-10-29</td><td><span class="tag ok">Yes</span></td></tr>
     </table>
     <p class="mute">Nov bill matches Oct. Later bills are compared with the last 3 months and the same month last year.</p>
@@ -180,7 +184,7 @@ D.daily=D.dv.map((v,i)=>{const t=new Date(Date.UTC(2025,9,23+i));return [t.toISO
 const $=id=>document.getElementById(id);
 const fmt=n=>n.toLocaleString('en-US');
 const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-$('k-open').textContent=money(278.47+305.45+295.00+457.16);
+$('k-open').textContent=money(292.30+305.45+400.21+85.00);
 $('k-kwh').textContent=fmt(D.tot)+' kWh';
 $('k-kwh-s').textContent='About '+(D.tot/D.days).toFixed(0)+' kWh a day over '+D.days+' days';
 $('k-cost').textContent='$'+fmt(Math.round(D.cost));
