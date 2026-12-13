@@ -224,7 +224,7 @@ $('c-daily').appendChild(s)})();
 v.forEach((d,i)=>{const hh=d[1]/mx*H;el(s,'rect',{x:L+i*bw+bw*.2,y:T+H-hh,width:bw*.6,height:hh,fill:i==3?'#c99a1a':'#7fa3e6'});el(s,'text',{x:L+i*bw+bw/2,y:T+H-hh-4,'text-anchor':'middle'},money(d[1]));el(s,'text',{x:L+i*bw+bw/2,y:T+H+15,'text-anchor':'middle'},d[0])});
 $('c-water').appendChild(s)})();
 // ETF table: contracts end 2028-03-31
-(function(){const t=$('etf');[['2026-12 (notice by 2026-11-30)',15],['2027-01',14],['2027-03',12],['2027-05',10],['2027-09',6]].forEach(([d,m])=>{const r=t.insertRow();r.innerHTML=`<td>${d}</td><td class="n">${m}</td><td class="n">$${35*m}</td><td class="n">$${70*m}</td>`;if(70*m>750)r.cells[3].innerHTML+=' <span class="tag bad">&gt;$750</span>'})})();
+(function(){const t=$('etf');const now=new Date();const e=new Date(now.getTime()+30*864e5);const y0=e.getFullYear(),m0=e.getMonth();const fmt=d=>d.toISOString().slice(0,10);[0,2,5,8,11].forEach((k,i)=>{const y=y0+Math.floor((m0+k)/12),mo=(m0+k)%12;const left=(2028-y)*12+(2-mo);if(left<1)return;const end=new Date(Date.UTC(y,mo+1,0));const nb=new Date(end.getTime()-30*864e5);const lab=`${y}-${String(mo+1).padStart(2,'0')} (notice by ${fmt(nb)})`;const r=t.insertRow();r.innerHTML=`<td>${lab}</td><td class="n">${left}</td><td class="n">$${35*left}</td><td class="n">$${70*left}</td>`;if(70*left>750)r.cells[3].innerHTML+=' <span class="tag bad">&gt;$750</span>'});const c=t.parentNode.querySelector('p');c.insertAdjacentHTML('beforeend',` Rows update automatically from today's date (${fmt(now)}); first row is the earliest month a cancellation can take effect with notice given today.`)})();
 </script>
 </body>
 </html>
