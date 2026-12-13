@@ -22,7 +22,8 @@ CSS, and JavaScript; the landing page additionally loads local responsive image 
 ## Landing page
 
 All navigation links open in a new tab.
-Links are grouped into Dashboards, Apps & projects, Guides, and Tools. Set Alarm
+Apps & projects sits on the left of the screen; Dashboards, Tools, and Guides sit on
+the right, with the logo and clock centered between them. Set Alarm
 and Calculator open panels on the current page.
 
 ### Daylight logo swap
@@ -94,7 +95,7 @@ Opened from **Calc**, the final item in the landing-page menu. The calculator is
 non-modal dialog kept outside the document's main layout: while closed it is not
 rendered and cannot move or resize the logo, navigation, footer, or other content. It
 appears to the left on wide desktop windows and as a centered overlay at widths
-of 1400px or less. Its height is bounded and scrolls in short windows.
+of 1800px or less, where it would otherwise cover the left menu. Its height is bounded and scrolls in short windows.
 
 Enter activates the focused button; arithmetic shortcuts apply within the calculator,
 and Escape dismisses it.
@@ -140,11 +141,13 @@ The landing-page menu links to:
 
 All pages carry a viewport meta tag and are laid out fluidly.
 
-- **Landing page** — a two-column grid gives the mark/clock and grouped navigation
-  their own space. The navigation scrolls within a bounded region on desktop. At
-  900px or less, or heights of 640px or less, the page uses normal flow and the groups
-  wrap into columns. Navigation and standalone controls have at least 44px hit heights.
-  The calculator centers below 1400px and stays within the viewport.
+- **Landing page** — a three-column grid puts the Apps & projects menu on the left, the
+  mark/clock in the center, and the remaining groups on the right. Each menu scrolls
+  within a bounded region on desktop if the window is too short for it. At 960px or
+  less, or heights of 640px or less, the page scrolls normally and the two menus stay
+  side by side between the logo and the clock. Navigation and standalone controls have
+  at least 44px hit heights. The calculator centers at 1800px or less and stays within
+  the viewport.
 - **PAWS manual** — breakpoints at 860px (sidebar collapses, topbar wraps) and 560px.
   The main grid track can shrink; tables sit in `.tablewrap` scroll containers so
   wide tables do not widen the page. View buttons expose their selected state.
