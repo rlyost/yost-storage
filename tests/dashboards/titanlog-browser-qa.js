@@ -4,21 +4,21 @@ async () => {
   function choose(id, value) { $(id).value = value; $(id).dispatchEvent(new Event('change', { bubbles: true })); }
   function input(id, value) { $(id).value = value; $(id).dispatchEvent(new Event('input', { bubbles: true })); }
   const data = window.TITANLOG_DATA, backup = data.backup;
-  check(data.sourceFile === 'titanlog-backup-20261211-130945.json' && !data.experiments, 'Current workout backup is loaded');
-  check(backup.workouts.length === 172 && backup.exercises.length === 1275 && backup.personalRecords.length === 1393, 'All source workout, exercise and record collections are present');
-  check($('training-session-count').textContent === '172' && $('training-set-count').textContent === '3,177', 'Default view shows completed sessions and their logged sets');
+  check(data.sourceFile === 'titanlog-backup-20261220-090722.json' && !data.experiments, 'Current workout backup is loaded');
+  check(backup.workouts.length === 175 && backup.exercises.length === 1275 && backup.personalRecords.length === 1412, 'All source workout, exercise and record collections are present');
+  check($('training-session-count').textContent === '175' && $('training-set-count').textContent === '3,242', 'Default view shows completed sessions and their logged sets');
   check($('training-median').textContent === '51 min' && $('training-timer-note').textContent.includes('6 recorded timers'), 'Median duration preserves long-timer context');
-  check($('workout-row-count').textContent === 'Showing 1–12 of 172', 'Workout history paginates the full completed selection');
-  $('workout-next').click(); check($('workout-row-count').textContent === 'Showing 13–24 of 172', 'Next workout page advances');
+  check($('workout-row-count').textContent === 'Showing 1–12 of 175', 'Workout history paginates the full completed selection');
+  $('workout-next').click(); check($('workout-row-count').textContent === 'Showing 13–24 of 175', 'Next workout page advances');
   $('workout-prev').click(); check($('workout-prev').disabled, 'Previous page returns to the first page');
-  choose('training-period', '90'); check($('training-session-count').textContent === '48' && $('training-set-count').textContent === '780', 'Ninety-day summary matches source totals');
-  choose('training-period', '30'); check($('training-session-count').textContent === '17' && $('training-set-count').textContent === '272', 'Thirty-day summary matches source totals');
-  check($('record-row-count').textContent.includes('of 114'), 'Record history respects its achievement-date range');
+  choose('training-period', '90'); check($('training-session-count').textContent === '46' && $('training-set-count').textContent === '724', 'Ninety-day summary matches source totals');
+  choose('training-period', '30'); check($('training-session-count').textContent === '14' && $('training-set-count').textContent === '256', 'Thirty-day summary matches source totals');
+  check($('record-row-count').textContent.includes('of 99'), 'Record history respects its achievement-date range');
   choose('training-period', 'all'); choose('training-status', 'abandoned');
   check($('training-session-count').textContent === '0' && $('training-set-count').textContent === '0', 'Abandoned selection is empty in the current backup');
-  choose('training-status', 'all'); check($('training-session-count').textContent === '172' && $('training-set-count').textContent === '3,177', 'All-session view combines source statuses explicitly');
+  choose('training-status', 'all'); check($('training-session-count').textContent === '175' && $('training-set-count').textContent === '3,242', 'All-session view combines source statuses explicitly');
   choose('training-status', 'completed'); choose('training-unit', 'kg');
-  check($('body-cards').textContent.includes('100kg') && $('training-volume').textContent.includes('kg'), 'Weight-unit changes apply to workout totals and saved body weight');
+  check($('body-cards').textContent.includes('101.7kg') && $('training-volume').textContent.includes('kg'), 'Weight-unit changes apply to workout totals and saved body weight');
   choose('training-unit', 'lb');
   const bar = $('rhythm-chart').querySelector('[data-point]'); bar.focus();
   check(!$('rhythm-chart').querySelector('.data-tooltip').hidden && $('rhythm-chart').querySelector('.data-tooltip').textContent.includes('Week of'), 'Weekly chart points have keyboard-accessible labels'); bar.blur();
@@ -31,11 +31,11 @@ async () => {
   input('workout-search', 'Romanian Deadlift'); check($('workout-rows').textContent.includes('Push Pull Legs'), 'Workout search includes exercise names');
   input('workout-search', 'not a real workout'); check($('workout-rows').textContent.includes('No workouts match') && $('titan-export').disabled, 'Empty workout search shows a useful state and disables export');
   input('workout-search', ''); $('workout-rows').querySelector('.view-session').click();
-  check($('workout-dialog').matches(':modal') && $('workout-detail').textContent.includes('23 completed sets'), 'Workout detail shows saved totals and logged sets');
+  check($('workout-dialog').matches(':modal') && $('workout-detail').textContent.includes('20 completed sets'), 'Workout detail shows saved totals and logged sets');
   check($('workout-detail').textContent.includes('No logged sets. Planned exercise retained'), 'Unlogged planned exercises are preserved in workout details');
-  check($('workout-detail').textContent.includes('DD5E064F-31EF-408B-80DB-B5E0E7ACE9E5'), 'Workout details retain source identity');
+  check($('workout-detail').textContent.includes('1211290B-6A93-44C9-9515-99E741DFEC91'), 'Workout details retain source identity');
   $('workout-dialog').querySelector('.close-dialog').click();
-  check($('record-row-count').textContent.includes('of 1393'), 'Personal record history retains all saved achievement entries');
+  check($('record-row-count').textContent.includes('of 1412'), 'Personal record history retains all saved achievement entries');
   choose('record-type', 'heaviestWeight'); check($('record-rows').textContent.includes('Heaviest weight'), 'Record types filter without recomputing achievements');
   input('record-search', 'no record'); check($('record-rows').textContent.includes('No record entries') && $('record-export').disabled, 'Record search has a safe empty state');
   input('record-search', ''); choose('record-type', '');
@@ -56,7 +56,7 @@ async () => {
   HTMLAnchorElement.prototype.click = function () { filename = this.download; };
   try { $('titan-export').click(); } finally { URL.createObjectURL = oldURL; HTMLAnchorElement.prototype.click = oldClick; }
   const csv = await blob.text();
-  check(filename === 'titanlog-workouts-2026-12-11.csv' && csv.split('\r\n').length === 173 && csv.includes('"Recorded volume (kg·reps)"'), 'Workout CSV includes the full filtered selection and original volume units');
+  check(filename === 'titanlog-workouts-2026-12-20.csv' && csv.split('\r\n').length === 176 && csv.includes('"Recorded volume (kg·reps)"'), 'Workout CSV includes the full filtered selection and original volume units');
   check(document.querySelector('meta[name="robots"]').content === 'noindex, nofollow', 'Noindex is retained');
   check(document.documentElement.scrollWidth === document.documentElement.clientWidth, 'Training dashboard has no horizontal page overflow');
   const bench = backup.exercises.find(e => e.name === 'Barbell Bench Press'); choose('exercise-select', bench.id);

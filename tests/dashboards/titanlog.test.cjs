@@ -10,47 +10,47 @@ vm.runInNewContext(fs.readFileSync(dashboardFile('titanlog-model.js'), 'utf8'), 
 const data = context.window.TITANLOG_DATA, backup = data.backup, model = context.window.TitanLogModel;
 
 test('current backup preserves all source collections', () => {
-  assert.equal(data.sourceFile, 'titanlog-backup-20261211-130945.json');
+  assert.equal(data.sourceFile, 'titanlog-backup-20261220-090722.json');
   assert.equal(backup.formatVersion, 2);
-  assert.equal(backup.workouts.length, 172); assert.equal(backup.exercises.length, 1275);
-  assert.equal(backup.personalRecords.length, 1393); assert.equal(backup.templates.length, 45);
+  assert.equal(backup.workouts.length, 175); assert.equal(backup.exercises.length, 1275);
+  assert.equal(backup.personalRecords.length, 1412); assert.equal(backup.templates.length, 45);
   assert.equal(backup.routines.length, 6); assert.equal(backup.bodyMeasurements.length, 9);
   assert.equal(backup.preferences.weightUnitRaw, 'lb');
-  assert.equal(backup.workouts.flatMap(w => w.exercises.flatMap(e => e.sets)).length, 3177);
+  assert.equal(backup.workouts.flatMap(w => w.exercises.flatMap(e => e.sets)).length, 3242);
   assert.equal(data.experiments, undefined);
 });
 
 test('current backup contains only completed sessions; abandoned selection is empty', () => {
   const completed = model.selectWorkouts(backup, 'all', 'completed');
   const abandoned = model.selectWorkouts(backup, 'all', 'abandoned');
-  assert.equal(completed.length, 172); assert.equal(abandoned.length, 0);
-  assert.equal(model.selectWorkouts(backup, 'all', 'all').length, 172);
+  assert.equal(completed.length, 175); assert.equal(abandoned.length, 0);
+  assert.equal(model.selectWorkouts(backup, 'all', 'all').length, 175);
   const summary = model.summary(completed);
-  assert.equal(summary.sets, 3177); assert.equal(summary.medianSeconds, 3087);
+  assert.equal(summary.sets, 3242); assert.equal(summary.medianSeconds, 3082);
   assert.equal(summary.longTimers, 6);
-  assert.ok(Math.abs(summary.volumeKg - 1587172.607398455) < 1e-7);
+  assert.ok(Math.abs(summary.volumeKg - 1632081.6325270808) < 1e-7);
   assert.equal(model.summary(abandoned).sets, 0);
   assert.equal(model.summary(abandoned).medianSeconds, null);
   assert.equal(model.summary([]).medianSeconds, null);
 });
 
 test('Pacific date windows include the export date and do not shift evening sessions into tomorrow', () => {
-  assert.equal(model.dayKey(backup.exportedAt), '2026-12-11');
+  assert.equal(model.dayKey(backup.exportedAt), '2026-12-20');
   assert.equal(model.dayKey('2026-11-02T04:34:54Z'), '2026-11-01');
   assert.equal(model.dayKey('2026-10-03T19:00:00Z'), '2026-10-03');
-  assert.equal(model.range(backup, '30').start, '2026-11-12');
-  assert.equal(model.range(backup, '90').start, '2026-09-13');
+  assert.equal(model.range(backup, '30').start, '2026-11-21');
+  assert.equal(model.range(backup, '90').start, '2026-09-22');
   const recent = model.selectWorkouts(backup, '30', 'completed');
-  assert.equal(recent.length, 17); assert.equal(model.summary(recent).sets, 272);
-  assert.equal(model.selectWorkouts(backup, '90', 'completed').length, 48);
-  assert.equal(model.records(backup, '30', 'completed').length, 114);
-  assert.equal(model.records(backup, '90', 'completed').length, 325);
+  assert.equal(recent.length, 14); assert.equal(model.summary(recent).sets, 256);
+  assert.equal(model.selectWorkouts(backup, '90', 'completed').length, 46);
+  assert.equal(model.records(backup, '30', 'completed').length, 99);
+  assert.equal(model.records(backup, '90', 'completed').length, 300);
 });
 
 test('weekly buckets preserve counts and recorded volumes, with zero weeks included', () => {
   const workouts = model.selectWorkouts(backup, 'all', 'completed');
   const buckets = model.weekly(workouts, model.range(backup, 'all'));
-  assert.equal(buckets.reduce((sum, week) => sum + week.sessions, 0), 172);
+  assert.equal(buckets.reduce((sum, week) => sum + week.sessions, 0), 175);
   assert.ok(Math.abs(buckets.reduce((sum, week) => sum + week.volumeKg, 0) - model.summary(workouts).volumeKg) < 1e-7);
   assert.ok(buckets.every(week => new Date(week.date+'T12:00:00Z').getUTCDay() === 1));
   const fixture = [{ startedAt: '2026-10-05T19:00:00Z', totalVolumeKg: 5 }];
@@ -62,7 +62,7 @@ test('muscle grouping counts each completed set once instead of repeating second
   const workouts = model.selectWorkouts(backup, 'all', 'completed');
   const map = new Map(backup.exercises.map(exercise => [exercise.id.toUpperCase(), exercise]));
   const groups = model.muscleSets(workouts, map);
-  assert.equal(groups.reduce((sum, [, count]) => sum + count, 0), 3177);
+  assert.equal(groups.reduce((sum, [, count]) => sum + count, 0), 3242);
   assert.ok(groups[0][1] >= groups.at(-1)[1]);
 });
 
@@ -80,7 +80,7 @@ test('exercise progress uses logged weights without doubling and excludes unlogg
 test('weight conversion and CSV output keep original record values and safe document text', () => {
   assert.ok(Math.abs(model.weight(1, 'lb') - 2.2046226218487757) < 1e-12);
   assert.equal(model.weight(1, 'kg'), 1);
-  assert.ok(Math.abs(model.weight(backup.preferences.bodyWeightKg, 'lb') - 220.52840086353302) < 1e-6);
+  assert.ok(Math.abs(model.weight(backup.preferences.bodyWeightKg, 'lb') - 224.31373790524736) < 1e-6);
   const csv = model.csv([['Name', 'Volume'], ['=1+1,"quoted"', 42]]);
   assert.ok(csv.includes('"\'=1+1,""quoted"""')); assert.ok(csv.includes('"42"'));
 });
