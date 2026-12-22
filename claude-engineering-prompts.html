@@ -42,7 +42,7 @@
 
 <header>
   <h1>Claude Engineering Prompts</h1>
-  <p class="sub">Ten role-based prompts for architecture, auditing, debugging, performance, security, and deployment.</p>
+  <p class="sub">Eleven role-based prompts for architecture, auditing, debugging, performance, security, deployment, and landing pages.</p>
 </header>
 
 <nav>
@@ -57,6 +57,7 @@
     <li><a href="#p9">AI Technical Lead Mode</a></li>
     <li><a href="#p10">Production Security Audit</a></li>
     <li><a href="#p11">Senior DevOps + Deployment Engineer</a></li>
+    <li><a href="#p12">Turn Claude into a landing page design studio</a></li>
   </ol>
 </nav>
 
@@ -314,8 +315,50 @@
   <p class="note">This is where Claude becomes genuinely dangerous.</p>
 </section>
 
+<section id="p12">
+  <h2><span class="num">12/</span> Turn Claude into a landing page design studio</h2>
+  <p class="label">Prompt</p>
+  <blockquote>
+    <p>Act like an award-winning digital designer and senior frontend engineer. Build the launch website for [BUSINESS NAME] at [FILE NAME, such as land.html]. This site is the whole launch, so it has to sell the offer on its own.</p>
+    <p>The brief:</p>
+    <ul>
+      <li>Business: [what it does and who runs it]</li>
+      <li>Audience: [who it is for and what is bothering them right now]</li>
+      <li>Offer: [what they get, and the price if it is public]</li>
+      <li>Before: [where the customer starts, such as stressed and in debt]</li>
+      <li>After: [where the customer ends up, such as financially free]</li>
+      <li>Main action: [book a call, request a quote, buy, or join a waitlist]</li>
+      <li>Interactive tool: [the calculator, quiz, estimator, or planner visitors would find most useful]</li>
+      <li>Brand: [colors, fonts, logo, and voice, or "you choose"]</li>
+      <li>Photos: [where the approved photos are, or "none"]</li>
+      <li>Proof: [real testimonials, results, and credentials, or "none yet"]</li>
+      <li>Scheduling: [booking tool and available hours, or "none yet"]</li>
+    </ul>
+    <p>If something important in the brief is blank and you cannot find it on the existing site, ask me before you build.</p>
+    <p>The bar: it should look and feel like a site that wins design awards. Think of the best product launch pages you know. Motion, depth, big type, and details people notice. If it looks like a template, it failed.</p>
+    <p>What it needs:</p>
+    <ul>
+      <li>A hero that stops people. One image or scene that shows the After. It is interactive and reacts to the mouse, and to touch on a phone.</li>
+      <li>A scroll story. As I scroll, the page tells the story of going from Before to After. The scene comes apart at the low point and is back together by the end. Scrolling back up plays it in reverse.</li>
+      <li>The interactive tool from the brief. Visitors enter their own details and get a specific, useful result right away. The math has to be correct.</li>
+      <li>A comparison section that shows the cost of not acting versus working with this business and reaching the After.</li>
+      <li>A booking page. Visitors pick a day and time from a calendar that only shows open slots, and they get a confirmation. If the main action is not booking, build that flow instead, from first click to confirmation.</li>
+      <li>The finishing touches: a dark and light theme, smooth page transitions, hover and press states on everything, a loading moment that feels designed, and a 404 page with some personality.</li>
+    </ul>
+    <p>Rules:</p>
+    <ul>
+      <li>The only photos are the ones in the brief or already on the site. Make every other visual with code.</li>
+      <li>Use only facts from the brief or the existing site. Do not invent testimonials, results, credentials, or prices. Leave a marked placeholder and list what is missing when you finish.</li>
+      <li>If the booking calendar, form, or checkout is not connected to a real service, tell me plainly that it is a demo and what it needs to go live.</li>
+      <li>It has to work on phones, with a keyboard, and for people who turn on reduced motion.</li>
+      <li>Open it and test it yourself before you say you are done: every section, both themes, phone and desktop.</li>
+    </ul>
+  </blockquote>
+  <p class="note">Replace everything in [brackets] first. The interactive tool is what makes each site different: a debt payoff schedule for a finance coach, a project estimate for a contractor, a savings calculator for a software product, or a readiness quiz for a consultant.</p>
+</section>
+
 <footer>
-  Transcribed from 10 source screenshots. Numbering follows the originals, which skip 7.
+  Prompts 1&ndash;11 were transcribed from 10 source screenshots. Their numbering follows the originals, which skip 7.
 </footer>
 
 </div>
