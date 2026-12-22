@@ -3,12 +3,53 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
+const { spawnSync } = require('node:child_process');
 const dashboardFile = name => path.join(__dirname, '../../dashboards', name);
 const context = { window: {} };
 vm.runInNewContext(fs.readFileSync(dashboardFile('data.js'), 'utf8'), context);
 vm.runInNewContext(fs.readFileSync(dashboardFile('model.js'), 'utf8'), context);
 const data = context.window.LAB_DATA, model = context.window.LabModel;
 const byName = name => data.tests.find(test => test.name === name);
+
+test('published lab data includes only worksheet and result data', () => {
+  assert.deepEqual(Object.keys(data).sort(), ['samples', 'sheet', 'tests']);
+  assert.equal(data.sheet, 'Lab Results');
+});
+
+test('workbook imports omit identifying filenames and patient metadata while retaining results', () => {
+  const script = `
+import json
+from pathlib import Path
+import runpy
+import sys
+import tempfile
+import zipfile
+
+extract = runpy.run_path(sys.argv[1])['extract']
+with tempfile.TemporaryDirectory() as directory:
+    source = Path(directory) / 'Example_Patient_123_Example_Street.xlsx'
+    with zipfile.ZipFile(source, 'w') as archive:
+        archive.writestr('xl/sharedStrings.xml', '''<sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+          <si><t>Example Patient, 123 Example Street</t></si>
+        </sst>''')
+        archive.writestr('xl/worksheets/sheet1.xml', '''<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>
+          <row r="1"><c r="C1" t="inlineStr"><is><t>10/28/2026</t></is></c></row>
+          <row r="2"><c r="A2" t="s"><v>0</v></c></row>
+          <row r="3"><c r="A3" t="inlineStr"><is><t>HORMONES</t></is></c></row>
+          <row r="4"><c r="A4" t="inlineStr"><is><t>FSH</t></is></c><c r="B4" t="inlineStr"><is><t>1.4-12.8 mIU/mL</t></is></c><c r="C4" t="inlineStr"><is><t>&lt;0.7</t></is></c></row>
+        </sheetData></worksheet>''')
+    print(json.dumps(extract(source)))
+`;
+  const result = spawnSync('python3', ['-c', script, path.join(__dirname, '../../scripts/dashboards/extract_workbook.py')], { encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr || result.error?.message);
+  const imported = JSON.parse(result.stdout);
+  assert.deepEqual(Object.keys(imported).sort(), ['samples', 'sheet', 'tests']);
+  assert.doesNotMatch(result.stdout, /Example|Patient|Street|xlsx|sha256/);
+  assert.deepEqual(imported.samples, [{ id: 'C', date: '2026-10-28', lab: 'Not specified' }]);
+  assert.equal(imported.tests[0].name, 'FSH');
+  assert.equal(imported.tests[0].reference, '1.4-12.8 mIU/mL');
+  assert.deepEqual(imported.tests[0].results.C, { value: 0.7, qualifier: '<', display: '<0.7', cell: 'C4' });
+});
 
 test('all supplied markers and measurements are preserved without treating blanks as zero', () => {
   assert.equal(data.tests.length, 75);

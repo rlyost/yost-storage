@@ -209,6 +209,10 @@ December 20, 2026 workout backup: 175 completed sessions,
 plus exercise progress, saved record entries, body data, and templates. Their data
 files are part of this public repository and site, as explicitly approved by the owner.
 
+The lab dashboard uses a generic title and CSV filename. Its data and importer omit
+personal identity, the original workbook filename, and its file fingerprint; lab
+values, collection dates, lab labels, reference ranges, and source cells are retained.
+
 Both dashboard pages retain `noindex, nofollow` meta tags. GitHub Pages does not apply
 Cloudflare `_headers` rules; the local draft's `_headers` file is not deployed here.
 No indexing directive is used as an access restriction.

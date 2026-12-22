@@ -1,6 +1,5 @@
-"""Extract values from the Lab Results worksheet; never execute workbook content."""
+"""Extract lab values without personal or source-file metadata; never execute workbook content."""
 import datetime
-import hashlib
 import json
 from pathlib import Path
 import re
@@ -63,7 +62,7 @@ def extract(path):
                 display = qualifier + format(value, '.12g')
                 results[sample['id']] = {'value': value, 'qualifier': qualifier, 'display': display, 'cell': sample['id']+str(rownum)}
             tests.append({'id': 'test-'+str(rownum), 'name': name, 'panel': panel, 'reference': reference, 'limits': limits, 'units': units, 'sourceRow': rownum, 'results': results})
-    return {'person': 'Rick Yost', 'sourceFile': Path(path).name, 'sheet': 'Lab Results', 'sha256': hashlib.sha256(Path(path).read_bytes()).hexdigest(), 'samples': samples, 'tests': tests}
+    return {'sheet': 'Lab Results', 'samples': samples, 'tests': tests}
 
 if __name__ == '__main__':
     data = extract(sys.argv[1])

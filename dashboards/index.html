@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Rick’s personal lab history, trends, and results, organized from the original workbook.">
+  <meta name="description" content="Lab history, trends, and results, organized from the original workbook.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#153d35">
-  <title>Rick’s Lab Dashboard</title>
+  <title>Lab Dashboard</title>
   <link rel="stylesheet" href="styles.css">
   <script src="data.js" defer></script>
   <script src="model.js" defer></script>
@@ -16,16 +16,16 @@
   <a class="skip" href="#main">Skip to dashboard</a>
   <aside class="sidebar" aria-label="Dashboard navigation">
     <a class="brand" href="./" aria-label="Labbook home"><span class="brand-symbol">✳</span> labbook<span class="brand-dot">.</span></a>
-    <div class="workspace"><div class="avatar">RY</div><div><strong>Rick Yost</strong><span>Personal dashboards</span></div></div>
+    <div class="workspace"><div><strong>Lab dashboard</strong><span>Results &amp; trends</span></div></div>
     <p class="nav-caption">DASHBOARDS</p>
-    <nav class="dashboard-nav" aria-label="Dashboards"><a href="./" aria-current="page"><span aria-hidden="true">◫</span> Lab results</a><a href="titanlog.html"><span aria-hidden="true">↗</span> TitanLog</a><a href="https://ryost.us/utilities-dashboard.html" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">⊞</span> Utilities</a></nav>
+    <nav class="dashboard-nav" aria-label="Dashboards"><a href="./" aria-current="page"><span aria-hidden="true">◫</span> Lab results</a><a href="titanlog.html"><span aria-hidden="true">↗</span> TitanLog</a><a href="../utilities-dashboard.html" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">⊞</span> Utilities</a></nav>
     <p class="nav-caption dashboard-panel-caption">LAB PANELS</p>
     <nav id="panel-nav" aria-label="Lab panels"></nav>
     <div class="sidebar-bottom"><div class="source-mark"><span class="status-dot"></span> Workbook snapshot</div><p id="sidebar-source"></p><button type="button" class="source-button" id="source-open">About this data <span aria-hidden="true">↗</span></button><div class="private-note"><svg width="13" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 8V6a5 5 0 0 1 10 0v2M4 8h12v10H4z" stroke="currentColor" stroke-width="1.5"/></svg> Public dashboard · Noindex</div></div>
   </aside>
   <main id="main">
-    <header class="topbar"><div class="breadcrumb">Personal health <span>/</span> <strong>Lab dashboard</strong></div><div class="top-actions"><button class="button subtle" id="print-button" type="button"><span aria-hidden="true">⎙</span> Print</button><button class="button" id="export-button" type="button"><span aria-hidden="true">↓</span> Export CSV</button><span class="top-avatar" aria-label="Rick Yost">RY</span></div></header>
-    <nav class="dashboard-mobile-nav" aria-label="Dashboards"><a href="./" aria-current="page">Lab results</a><a href="titanlog.html">TitanLog</a><a href="https://ryost.us/utilities-dashboard.html" target="_blank" rel="noopener noreferrer">Utilities</a></nav>
+    <header class="topbar"><div class="breadcrumb">Personal health <span>/</span> <strong>Lab dashboard</strong></div><div class="top-actions"><button class="button subtle" id="print-button" type="button"><span aria-hidden="true">⎙</span> Print</button><button class="button" id="export-button" type="button"><span aria-hidden="true">↓</span> Export CSV</button></div></header>
+    <nav class="dashboard-mobile-nav" aria-label="Dashboards"><a href="./" aria-current="page">Lab results</a><a href="titanlog.html">TitanLog</a><a href="../utilities-dashboard.html" target="_blank" rel="noopener noreferrer">Utilities</a></nav>
     <section class="page-heading"><div><p class="eyebrow">YOUR HEALTH, OVER TIME</p><h1>Your labs. A clearer picture.</h1><p class="intro">Explore your results, spot changes, and see the bigger picture.</p></div><label class="collection-picker"><span>Collection</span><select id="sample-select" aria-label="Collection date and lab"></select></label></section>
     <div class="mobile-panel"><label for="panel-select">Lab panel</label><select id="panel-select"></select></div>
     <section class="summary-grid" aria-label="Selected collection summary">
