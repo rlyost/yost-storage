@@ -247,7 +247,7 @@
   $('titan-source-footer').textContent = 'Source: ' + data.sourceFile + '\nExported ' + stamp(backup.exportedAt) + ' Pacific time';
   const details = [
     ['Backup', data.sourceFile], ['Version', 'Backup format ' + backup.formatVersion + ' · app ' + backup.appVersion], ['Exported', stamp(backup.exportedAt) + ' Pacific time (' + backup.exportedAt + ')'],
-    ['Coverage', backup.workouts.length + ' workouts, ' + backup.exercises.length + ' catalog exercises, ' + backup.personalRecords.length + ' saved record entries, ' + backup.templates.length + ' templates, ' + backup.routines.length + ' routines, ' + backup.bodyMeasurements.length + ' body measurements. All original backup fields are preserved.'],
+    ['Coverage', backup.workouts.length + ' workouts, ' + backup.exercises.length + ' catalog exercises, ' + backup.personalRecords.length + ' saved record entries, ' + backup.templates.length + ' templates, ' + backup.routines.length + ' routines, ' + backup.bodyMeasurements.length + ' body measurements. Account identifiers and fields not needed for this public snapshot are omitted.'],
     ['Session status', 'The initial view includes completed sessions only. Abandoned sessions remain available through the status filter. Sets marked completed in an abandoned session count only when that status is selected.'],
     ['Date windows', 'Pacific calendar dates, anchored to the backup’s export date. Last 30 or 90 days includes the export day. Session charts use startedAt; record history uses achievedAt.'],
     ['Volume', 'Imported from each session’s totalVolumeKg and converted for display. These saved totals are not recalculated from set weights and reps, so they can differ from a simple load × reps calculation.'],
@@ -256,7 +256,7 @@
     ['Muscles', 'Each completed set is attributed once to the catalog’s primary muscle. Warmups are included; secondary muscle groups are not duplicated. The chart shows the seven largest groups in the selection.'],
     ['Personal records', 'A history of saved achievement entries, not a count of distinct current records. Saved estimates are not recomputed. Fastest-pace values are shown raw because the record does not declare their unit.'],
     ['Body data', 'Current body weight comes from preferences and has its own update date. Other measurements are shown as exported because their units are not explicitly declared. These snapshots and saved templates are independent of the workout date filter.'],
-    ['Snapshot', 'This page reads the supplied backup only. It does not sync with the TitanLog app.'], ['Fingerprint', data.sha256]
+    ['Snapshot', 'This page reads the supplied backup only. It does not sync with the TitanLog app.'], ['Public snapshot fingerprint', data.sha256]
   ];
   $('titan-source-details').innerHTML = details.map(([name, value]) => '<dt>' + esc(name) + '</dt><dd>' + esc(value) + '</dd>').join('');
   render(); renderTemplates();

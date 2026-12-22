@@ -9,7 +9,7 @@ vm.runInNewContext(fs.readFileSync(dashboardFile('titanlog-data.js'), 'utf8'), c
 vm.runInNewContext(fs.readFileSync(dashboardFile('titanlog-model.js'), 'utf8'), context);
 const data = context.window.TITANLOG_DATA, backup = data.backup, model = context.window.TitanLogModel;
 
-test('current backup preserves all source collections', () => {
+test('public snapshot preserves dashboard collections', () => {
   assert.equal(data.sourceFile, 'titanlog-backup-20261220-090722.json');
   assert.equal(backup.formatVersion, 2);
   assert.equal(backup.workouts.length, 175); assert.equal(backup.exercises.length, 1275);
@@ -91,4 +91,15 @@ test('model calculations do not mutate source workout or record ordering', () =>
   model.summary(workouts); model.weekly(workouts, model.range(backup, '90'));
   model.exerciseHistory(workouts, backup.exercises[0].id, 'reps'); model.records(backup, '90', 'completed');
   assert.equal(JSON.stringify(backup), before);
+});
+
+
+test('public training snapshot omits account metadata and uses generic branding', () => {
+  const html = fs.readFileSync(dashboardFile('titanlog.html'), 'utf8');
+  assert.match(html, /<title>TitanLog Training Dashboard<\/title>/);
+  assert.match(html, /<strong>TitanLog<\/strong>/);
+  const serialized = JSON.stringify(backup);
+  assert.doesNotMatch(serialized, /"(?:ownerUserId|userId|userName|email|profile|programStateJSON|instructionalVideoURLString|routineDescription)":/i);
+  assert.doesNotMatch(serialized, /[\w.+-]+@[\w.-]+\.[a-z]{2,}|https?:\/\//i);
+  assert.deepEqual(Object.keys(backup.preferences).sort(), ['bodyWeightKg', 'bodyWeightUpdatedAt', 'distanceUnitRaw', 'weightUnitRaw']);
 });

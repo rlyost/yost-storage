@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Rick’s TitanLog workout history, exercise progress, personal records and body data from the supplied backup.">
+  <meta name="description" content="TitanLog workout history, exercise progress, personal records and body data from the supplied backup.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#153d35">
-  <title>TitanLog Training · Rick’s Dashboard</title>
+  <title>TitanLog Training Dashboard</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="titanlog.css">
   <script src="titanlog-data.js" defer></script>
@@ -41,16 +41,16 @@
   <a class="skip" href="#main">Skip to dashboard</a>
   <aside class="sidebar" aria-label="Dashboard navigation">
     <a class="brand" href="./" aria-label="Labbook home"><span class="brand-symbol">✳</span> labbook<span class="brand-dot">.</span></a>
-    <div class="workspace"><div class="avatar">RY</div><div><strong>Rick Yost</strong><span>Personal dashboards</span></div></div>
+    <div class="workspace"><div class="avatar" aria-hidden="true">TL</div><div><strong>TitanLog</strong><span>Training dashboard</span></div></div>
     <p class="nav-caption">DASHBOARDS</p>
-    <nav class="dashboard-nav" aria-label="Dashboards"><a href="./"><span aria-hidden="true">◫</span> Lab results</a><a href="titanlog.html" aria-current="page"><span aria-hidden="true">↗</span> TitanLog</a><a href="https://ryost.us/utilities-dashboard.html" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">⊞</span> Utilities</a></nav>
+    <nav class="dashboard-nav" aria-label="Dashboards"><a href="./"><span aria-hidden="true">◫</span> Lab results</a><a href="titanlog.html" aria-current="page"><span aria-hidden="true">↗</span> TitanLog</a><a href="../utilities-dashboard.html" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">⊞</span> Utilities</a></nav>
     <p class="nav-caption training-caption">TRAINING</p>
     <nav class="training-nav" aria-label="Training sections"><a href="#rhythm-section">⌁ <span>Training overview</span></a><a href="#exercise-section">↗ <span>Exercise progress</span></a><a href="#workouts-section">☷ <span>Workout history</span></a><a href="#records-section">◇ <span>Personal records</span></a><a href="#body-section">◌ <span>Body data</span></a><a href="#weight-section">↘ <span>Body weight trend</span></a><a href="#templates-section">⊞ <span>Saved templates</span></a></nav>
     <div class="sidebar-bottom"><div class="source-mark"><span class="status-dot"></span> Workout backup</div><p id="titan-sidebar-source"></p><button type="button" class="source-button titan-source-open">About this data <span aria-hidden="true">↗</span></button><div class="private-note">Public dashboard · Noindex</div></div>
   </aside>
   <main id="main">
     <header class="topbar"><div class="breadcrumb">TitanLog <span>/</span> <strong>Training dashboard</strong></div><div class="top-actions"><button class="button subtle" id="titan-print" type="button"><span aria-hidden="true">⎙</span> Print</button><button class="button" id="titan-export" type="button"><span aria-hidden="true">↓</span> Export workouts</button><span class="top-avatar" aria-label="Rick Yost">RY</span></div></header>
-    <nav class="dashboard-mobile-nav" aria-label="Dashboards"><a href="./">Lab results</a><a href="titanlog.html" aria-current="page">TitanLog</a><a href="https://ryost.us/utilities-dashboard.html" target="_blank" rel="noopener noreferrer">Utilities</a></nav>
+    <nav class="dashboard-mobile-nav" aria-label="Dashboards"><a href="./">Lab results</a><a href="titanlog.html" aria-current="page">TitanLog</a><a href="../utilities-dashboard.html" target="_blank" rel="noopener noreferrer">Utilities</a></nav>
     <section class="page-heading"><div><p class="eyebrow">TITANLOG · YOUR TRAINING LOG</p><h1>See the work you’ve put in.</h1><p class="intro">Your sessions, progress, and records in one place.</p></div><div class="training-filters"><label>Period<select id="training-period"><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="all" selected>All history</option></select></label><label>Session status<select id="training-status"><option value="completed">Completed</option><option value="abandoned">Abandoned</option><option value="all">All sessions</option></select></label><label>Weight unit<select id="training-unit"><option value="lb">lb</option><option value="kg">kg</option></select></label></div></section>
     <div class="training-context"><span id="training-range-label"></span><span id="training-backup-counts"></span></div>
     <section class="summary-grid" aria-label="Training summary for selected period and status">
