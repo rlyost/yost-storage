@@ -58,6 +58,8 @@ async () => {
   const csv = await blob.text();
   check(filename === 'titanlog-workouts-2026-12-20.csv' && csv.split('\r\n').length === 176 && csv.includes('"Recorded volume (kg·reps)"'), 'Workout CSV includes the full filtered selection and original volume units');
   check(document.querySelector('meta[name="robots"]').content === 'noindex, nofollow', 'Noindex is retained');
+  const header = document.querySelector('.topbar');
+  check(header?.querySelector('.breadcrumb')?.textContent.trim() === 'TitanLog / Training dashboard' && !header.querySelector('.top-avatar'), 'Training header has no personal avatar or accessible identity label');
   check(document.documentElement.scrollWidth === document.documentElement.clientWidth, 'Training dashboard has no horizontal page overflow');
   const bench = backup.exercises.find(e => e.name === 'Barbell Bench Press'); choose('exercise-select', bench.id);
   window.scrollTo(0, 0);
