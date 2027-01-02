@@ -42,7 +42,7 @@ footer{max-width:1200px;margin:0 auto;padding:10px 20px 40px;color:var(--mute);f
 <body>
 <header>
   <h1>Utilities Dashboard</h1>
-  <p>Household · Prepared by Dexter (utilities assistant) · Data as of Thu 2026-12-24, 11:23 AM Pacific</p>
+  <p>Household · Prepared by Claude · Data as of Fri 2027-01-01, 5:35 PM Pacific</p>
 </header>
 <main>
 
@@ -51,21 +51,21 @@ footer{max-width:1200px;margin:0 auto;padding:10px 20px 40px;color:var(--mute);f
   <h2>Needs attention</h2>
   <table>
     <tr><th>Item</th><th>Status</th><th>Next step</th></tr>
-    <tr><td><b>Cal Water bill $146.44</b>, due Mon 2026-11-16</td>
-        <td><span class="tag ok">Paid</span> Paid in full on 2026-11-16 (Cal Water confirmation)</td>
-        <td>Resolved. Autopay is capped at $150; bills over $150 will still be flagged.</td></tr>
+    <tr><td><b>Comcast Site 2 up $20.21/mo</b> to $325.66 (statement 2026-12-14, was $305.45)</td>
+        <td><span class="tag warn">Check</span> No notice found and no reason given. Autopay covers it (due 2027-01-06). About $243/yr more.</td>
+        <td>Check line items in Comcast My Account. The contract has a $20 step due 2027-04-01, so ask whether it was applied early.</td></tr>
     <tr><td><b>Comcast Office up $13.83/mo</b> to $292.30 (statement 2026-11-27, was $278.47)</td>
-        <td><span class="tag warn">Check</span> No notice and no reason given. Autopay covers it (due 2026-12-19). About $166/yr more.</td>
-        <td>Check line items in Comcast My Account, then ask the account manager to reverse it.</td></tr>
+        <td><span class="tag warn">Check</span> No notice and no reason given. On autopay (was due 2026-12-19). About $166/yr more.</td>
+        <td>Raise it in the same call to the account manager. Both sites together are up $34.04/mo since October.</td></tr>
     <tr><td><b>Due dates</b></td><td><span class="tag ok">Covered</span></td><td>All open bills are on autopay. Nothing to pay by hand.</td></tr>
-    <tr><td><b>Electric rate plan</b></td><td><span class="tag ok">Cheapest</span></td><td>E-TOU-D is still the cheapest plan you qualify for. Re-check after a rate change, new season (summer 2027-06-01), or new data.</td></tr>
+    <tr><td><b>Electric rate plan</b></td><td><span class="tag info">Re-check due</span></td><td>New PG&amp;E rates took effect 2027-01-01. E-TOU-D was the cheapest plan under the 2026 rates. The comparison gets re-run with a fresh usage export in late January.</td></tr>
   </table>
 </div>
 
 <!-- KPIs -->
 <section>
 <div class="grid g4">
-  <div class="card kpi"><div class="l">Open bills (all autopay)</div><div class="v" id="k-open"></div><div class="s">PG&amp;E, Comcast, Cal Water, propane, Patriot Mobile</div></div>
+  <div class="card kpi"><div class="l">Bills still to come due (all autopay)</div><div class="v" id="k-open"></div><div class="s">PG&amp;E 2027-01-05, Comcast Site 2 2027-01-06, Cal Water 2027-01-19</div></div>
   <div class="card kpi"><div class="l">Electricity, last 12 months</div><div class="v" id="k-kwh"></div><div class="s" id="k-kwh-s"></div></div>
   <div class="card kpi"><div class="l">Electric cost (PG&amp;E estimate in export)</div><div class="v" id="k-cost"></div><div class="s">2025-10-23 to 2026-10-22. Not a bill total.</div></div>
   <div class="card kpi"><div class="l">Internet, monthly (latest statements)</div><div class="v">$617.96</div><div class="s">Comcast Office $292.30 + Site 2 $325.66</div></div>
@@ -78,21 +78,21 @@ footer{max-width:1200px;margin:0 auto;padding:10px 20px 40px;color:var(--mute);f
 <div class="card">
 <table>
   <tr><th>Provider</th><th>Account</th><th>Statement</th><th class="n">Amount</th><th>Due</th><th>Autopay</th><th>Compared with</th></tr>
-  <tr><td>California Water Service</td><td>Home</td><td>2026-11-30</td><td class="n">$100.96</td><td>2026-12-14 (autopay; under $150 cap)</td><td><span class="tag ok">Yes</span></td><td><span class="tag ok">Lower</span> ~31% below prior bill ($146.44, 2026-10-28)</td></tr>
-  <tr><td>Comcast Business</td><td>Office</td><td>2026-11-27</td><td class="n">$292.30</td><td>2026-12-19</td><td><span class="tag ok">Yes</span></td><td><span class="tag warn">Up 5%</span> +$13.83 vs. $278.47 (2026-10-27), no reason stated</td></tr>
-  <tr><td>Comcast Business</td><td>Site 2</td><td>2026-12-14</td><td class="n">$325.66</td><td>2027-01-06</td><td><span class="tag ok">Yes</span></td><td><span class="tag ok">Normal</span> Up $20.21 (+6.6%) from $305.45 (2026-10-14 and 2026-11-14 statements)</td></tr>
+  <tr><td>California Water Service</td><td>Home</td><td>2026-12-30</td><td class="n">$75.85</td><td>2027-01-19 (autopay; under $150 cap)</td><td><span class="tag ok">Yes</span></td><td><span class="tag ok">Lower</span> ~25% below prior bill ($100.96, 2026-11-30)</td></tr>
+  <tr><td>Comcast Business</td><td>Office</td><td>2026-11-27</td><td class="n">$292.30</td><td>2026-12-19</td><td><span class="tag ok">Yes</span></td><td><span class="tag warn">Up 5%</span> +$13.83 vs. $278.47 (2026-10-27), no reason stated. Next statement was expected about 2026-12-27 and has not arrived</td></tr>
+  <tr><td>Comcast Business</td><td>Site 2</td><td>2026-12-14</td><td class="n">$325.66</td><td>2027-01-06</td><td><span class="tag ok">Yes</span></td><td><span class="tag warn">Up 6.6%</span> +$20.21 vs. $305.45 (2026-10-14 and 2026-11-14 statements), no reason stated</td></tr>
   <tr><td>Superior Plus Energy (propane, level budget plan)</td><td>—</td><td>2026-12-01</td><td class="n">$295.00</td><td>2026-12-20</td><td><span class="tag ok">Yes</span></td><td><span class="tag ok">Normal</span> Budget payment unchanged ($295); one delivery 2026-11-17 ($1,534.46) paid from account credit</td></tr>
-  <tr><td>Patriot Mobile (cell)</td><td>—</td><td>2026-12-24</td><td class="n">$229.37</td><td>2026-12-29</td><td><span class="tag ok">Yes</span></td><td><span class="tag ok">Normal</span> $0.07 below prior statement ($229.44, 2026-11-24)</td></tr>
+  <tr><td>Patriot Mobile (cell)</td><td>—</td><td>2026-12-24</td><td class="n">$229.37</td><td>2026-12-29 (paid by autopay)</td><td><span class="tag ok">Yes</span></td><td><span class="tag ok">Normal</span> $0.07 below prior statement ($229.44, 2026-11-24)</td></tr>
   <tr><td>GreenWaste Recovery (trash, quarterly)</td><td>—</td><td>2026-11-01</td><td class="n">$457.16</td><td>Autopay ~2026-11-10</td><td><span class="tag ok">Yes</span></td><td><span class="tag ok">Lower</span> ~35% below prior quarter ($697.92, 2026-08-01)</td></tr>
-  <tr><td>PG&amp;E (electric delivery) / Peninsula Clean Energy</td><td>Home</td><td>2026-12-17</td><td class="n">$396.63</td><td>2027-01-05</td><td><span class="tag ok">Yes</span></td><td><span class="tag ok">Normal</span> ~1% below prior bill ($400.21, 2026-11-18); ~8% below 3-bill average ($428.85)</td></tr>
+  <tr><td>PG&amp;E (electric delivery) / WestLight Energy (formerly Peninsula Clean Energy)</td><td>Home</td><td>2026-12-17</td><td class="n">$396.63</td><td>2027-01-05</td><td><span class="tag ok">Yes</span></td><td><span class="tag ok">Normal</span> ~1% below prior bill ($400.21, 2026-11-18); ~8% below 3-bill average ($428.85)</td></tr>
 </table>
-<p class="mute">Source: Utility Bills sheet (private), updated by the Tue &amp; Fri 3:45 AM bill check.</p>
+<p class="mute">Source: Utility Bills sheet (private), updated by the Tue &amp; Fri 10:13 AM bill check.</p>
 </div>
 </section>
 
 <!-- ELECTRIC -->
 <section>
-<h2>Electricity · PG&amp;E + Peninsula Clean Energy · Home</h2>
+<h2>Electricity · PG&amp;E + WestLight Energy · Home</h2>
 <div class="grid g4">
   <div class="card kpi"><div class="l">Current plan</div><div class="v">E-TOU-D</div><div class="s">Peak = weekdays 5–8 PM</div></div>
   <div class="card kpi"><div class="l">Use in E-TOU-D peak</div><div class="v" id="k-pk"></div><div class="s">Share of yearly kWh, weekdays 5–8 PM (holidays not removed)</div></div>
@@ -107,7 +107,7 @@ footer{max-width:1200px;margin:0 auto;padding:10px 20px 40px;color:var(--mute);f
 <div class="card" style="margin-top:16px">
   <h2>What drives the electric cost</h2>
   <ul>
-    <li><b>Evenings are the biggest hours.</b> Use climbs from 4 PM and tops out at 9 PM (2.5 kWh/hr in winter, 3.3 in summer). The 9 PM hour falls outside every plan's peak window, and E-TOU-D's peak is only 3 weekday hours (vs. 5 hours every day on E-TOU-C), which is why E-TOU-D comes out cheapest.</li>
+    <li><b>Evenings are the biggest hours.</b> Use climbs from 4 PM and tops out at 9 PM (2.5 kWh/hr in winter, 3.3 in summer). The 9 PM hour falls outside every plan's peak window, and E-TOU-D's peak is only 3 weekday hours (vs. 5 hours every day on E-TOU-C), which is why E-TOU-D came out cheapest under the 2026 rates.</li>
     <li><b>High base load.</b> Overnight (1–4 AM) use averages 1.0–1.7 kWh an hour. That always-on load alone adds up to about 25–40 kWh a day, most of the 39 kWh daily average. Finding always-on loads (well/pool pump, heaters, old fridge/freezer, servers) is the biggest savings lever.</li>
     <li><b>August 2026 was the highest month</b> (1,612 kWh), with the top day on 2026-08-09 (99.9 kWh). Worth asking what ran that week.</li>
     <li><b>Moving use out of weekdays 5–8 PM</b> (dishwasher, laundry, dryer) saves the most per kWh on E-TOU-D.</li>
@@ -132,12 +132,12 @@ footer{max-width:1200px;margin:0 auto;padding:10px 20px 40px;color:var(--mute);f
     <h2>Early termination fee if you cancel</h2>
     <p>$35 × full months left, <b>per site</b> (Comcast terms v42.2). 30 days' notice required.</p>
     <table id="etf"><tr><th>Cancellation takes effect</th><th class="n">Months left</th><th class="n">One site</th><th class="n">Both sites</th></tr></table>
-    <p class="mute">AT&amp;T pays up to $750 toward a competitor's fee (reward card). Unconfirmed: whether that is per account/location, and whether it covers Comcast at Site 2 when AT&amp;T service is at the home fiber point.</p>
+    <p class="mute">AT&amp;T pays up to $750 toward a competitor's fee (reward card). AT&amp;T's terms (read 2026-12-29) ask for a bill with a matching service address, so the Site 2 bill may not qualify when the AT&amp;T service is at the home fiber point.</p>
   </div>
 </div>
 <div class="card" style="margin-top:16px">
   <h2>AT&amp;T Fiber watch · home fiber point</h2>
-  <p><span class="tag info">Being built</span> CPUC "San Mateo - 1" grant, no completion date. Plan when available: AT&amp;T Business Fiber 1 Gig (~$140/mo). Site 2 is fed from the fiber point by 5G radio. Checked automatically on the 14th and 28th at 3:23 AM.</p>
+  <p><span class="tag info">Being built</span> Not available as of 2026-12-29. CPUC "San Mateo - 1" grant, no completion date. Plan when available: AT&amp;T Business Fiber 1 Gig (~$140/mo). Site 2 is fed from the fiber point by 5G radio. Checked automatically on the 14th and 28th at 9:23 AM.</p>
 </div>
 </section>
 
@@ -145,7 +145,7 @@ footer{max-width:1200px;margin:0 auto;padding:10px 20px 40px;color:var(--mute);f
 <section>
 <h2>Water, trash, propane and mobile</h2>
 <div class="grid g2">
-  <div class="card"><h2>Cal Water · recent amounts</h2><div id="c-water"></div><p class="mute">Earlier payments from bill-pay / Cal Water emails. $150.00 is the autopay cap, not the full bill (last month was ~$156). Usage (CCF) isn't in the emails.</p></div>
+  <div class="card"><h2>Cal Water · recent amounts</h2><div id="c-water"></div><p class="mute">Earlier payments from bill-pay / Cal Water emails. $150.00 is the autopay cap, not the full bill (one earlier bill was ~$156). Usage (CCF) isn't in the emails.</p></div>
   <div class="card">
     <h2>Trash · GreenWaste Recovery</h2><p>Autopay, billed quarterly; autopay drafts 5–7 business days after the invoice date.</p><table><tr><th>Invoice</th><th class="n">Total due</th></tr><tr><td>2026-11-01</td><td class="n">$457.16</td></tr><tr><td>2026-10-01</td><td class="n">−$162.70 (credit)</td></tr><tr><td>2026-09-01</td><td class="n">$154.89</td></tr><tr><td>2026-08-01</td><td class="n">$697.92</td></tr><tr><td>2026-05-01</td><td class="n">$677.37</td></tr></table><p class="mute">Nov bill is ~35% below the Aug quarter; no flag. Same quarter last year isn't in Gmail.</p>
     <h2 style="margin-top:16px">Gas</h2><p class="mute">No PG&amp;E gas service. Home gas is propane from Superior Plus (see Propane).</p>
@@ -166,18 +166,18 @@ footer{max-width:1200px;margin:0 auto;padding:10px 20px 40px;color:var(--mute);f
     <p>Autopay is active.</p>
     <table>
       <tr><th>Statement</th><th class="n">Amount</th><th>Due</th><th>Autopay</th></tr>
-      <tr><td>2026-12-24</td><td class="n">$229.37</td><td>2026-12-29</td><td><span class="tag ok">Yes</span></td></tr>
+      <tr><td>2026-12-24</td><td class="n">$229.37</td><td>2026-12-29 (paid by autopay)</td><td><span class="tag ok">Yes</span></td></tr>
       <tr><td>2026-11-24</td><td class="n">$229.44</td><td>2026-11-29 (paid by autopay)</td><td><span class="tag ok">Yes</span></td></tr>
       <tr><td>2026-10-24</td><td class="n">$229.44</td><td>2026-10-29</td><td><span class="tag ok">Yes</span></td></tr>
     </table>
-    <p class="mute">December was $0.07 lower than November. The new statement shows the prior $229.44 balance was fully credited.</p>
+    <p class="mute">December was $0.07 lower than November. The December statement shows the prior $229.44 balance was fully credited.</p>
   </div>
 </div>
 </section>
 
 </main>
 <footer>
-Sources: PG&amp;E Green Button interval export (2025-10-22 to 2026-10-22; the DailyUsageData zip holds the same file, counted once) · Utility Bills Google Sheet · Comcast Business SOAs for both sites · Gmail bill notices (incl. Superior Plus and Patriot Mobile statements). Dexter never pays, switches plans or contacts a utility without Rick's OK.
+Sources: PG&amp;E Green Button interval export (2025-10-22 to 2026-10-22; the DailyUsageData zip holds the same file, counted once) · Utility Bills Google Sheet · Comcast Business SOAs for both sites · Gmail bill notices (incl. Superior Plus and Patriot Mobile statements). Claude never pays, switches plans or contacts a utility without the owner's OK.
 </footer>
 <script>
 const D={"tot":14238,"cost":4867.02,"days":365,"peakD":10.7,"peak49":26.0,"months":[["2025-10",303,132.61,9],["2025-11",1077,470.94,30],["2025-12",937,410.37,31],["2026-01",1146,472.67,31],["2026-02",1098,415.15,28],["2026-03",1262,385.71,31],["2026-04",1163,355.31,30],["2026-05",1111,339.1,31],["2026-06",1245,382.27,30],["2026-07",946,289.95,31],["2026-08",1612,495.14,31],["2026-09",1198,369.52,30],["2026-10",1140,348.28,22]],"hw":[1.14,1.22,1.16,1.02,1.04,1.21,1.4,2.12,1.7,1.37,1.35,1.51,1.59,1.47,1.47,1.68,1.73,1.88,1.98,2.2,2.3,2.52,1.7,1.23],"hs":[1.67,1.41,1.33,1.33,1.46,1.09,1.38,1.8,1.82,1.38,1.35,1.41,1.38,1.42,1.57,1.48,1.68,1.8,1.79,2.28,2.72,3.28,2.31,1.85],"max":["2026-08-09",99.9],"min":["2025-12-24",10.5]};
@@ -186,7 +186,7 @@ D.daily=D.dv.map((v,i)=>{const t=new Date(Date.UTC(2025,9,23+i));return [t.toISO
 const $=id=>document.getElementById(id);
 const fmt=n=>n.toLocaleString('en-US');
 const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-$('k-open').textContent=money(396.63+292.30+325.66+85.00+100.96+295.00+229.37);
+$('k-open').textContent=money(396.63+325.66+75.85);
 $('k-kwh').textContent=fmt(D.tot)+' kWh';
 $('k-kwh-s').textContent='About '+(D.tot/D.days).toFixed(0)+' kWh a day over '+D.days+' days';
 $('k-cost').textContent='$'+fmt(Math.round(D.cost));
@@ -221,7 +221,7 @@ if(d[0].endsWith('-01'))el(s,'text',{x:L+i*bw,y:T+H+15},d[0].slice(0,7))});
 const avg=D.tot/D.days;el(s,'line',{x1:L,x2:L+W,y1:T+H-avg/mx*H,y2:T+H-avg/mx*H,stroke:'#1d2330','stroke-dasharray':'4 3'});el(s,'text',{x:L+W-4,y:T+H-avg/mx*H-4,'text-anchor':'end'},'avg '+avg.toFixed(0)+' kWh');
 $('c-daily').appendChild(s)})();
 // water
-(function(){const v=[['Earlier',93.84],['Earlier',103.13],['Earlier',150.00],['Paid 2026-11-16',146.44],['Due 2026-12-14',100.96]];const w=500,h=200,L=40,T=10,W=440,H=150,s=svg(w,h),mx=175;axis(s,L,T,W,H,mx,25,x=>'$'+x);const bw=W/v.length;
+(function(){const v=[['Earlier',93.84],['Earlier',103.13],['Earlier',150.00],['Paid 2026-11-16',146.44],['Due 2026-12-14',100.96],['Due 2027-01-19',75.85]];const w=500,h=200,L=40,T=10,W=440,H=150,s=svg(w,h),mx=175;axis(s,L,T,W,H,mx,25,x=>'$'+x);const bw=W/v.length;
 v.forEach((d,i)=>{const hh=d[1]/mx*H;el(s,'rect',{x:L+i*bw+bw*.2,y:T+H-hh,width:bw*.6,height:hh,fill:i==3?'#c99a1a':'#7fa3e6'});el(s,'text',{x:L+i*bw+bw/2,y:T+H-hh-4,'text-anchor':'middle'},money(d[1]));el(s,'text',{x:L+i*bw+bw/2,y:T+H+15,'text-anchor':'middle'},d[0])});
 $('c-water').appendChild(s)})();
 // ETF table: contracts end 2028-03-31
