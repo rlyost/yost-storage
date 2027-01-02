@@ -14,7 +14,7 @@ Reviewed November 7, 2026, using the `apple-design` skill. This is a plain HTML/
 - Homepage checked at 1440px and 1024px desktop widths, 390×844 and 320×568 phone viewports, and 844×390 landscape. Representative pages checked at desktop and 390×844 phone sizes, including dark appearance and reduced motion emulation.
 - Measurements use rendered element bounds and computed CSS. Contrast uses sRGB relative luminance, not screenshot estimates. Ratios below concern small, non-large text; the target is 4.5:1.
 - Reviewed local workspace files in Chromium. This does not verify production deployment, Safari rendering, actual VoiceOver output, 200% text enlargement, or every linked page. External applications and TitanLog were not independently audited. Shared dashboard CSS findings may also affect TitanLog.
-- Temporary browser probes were removed. No website source was changed. Evidence screenshots: [calculator at 1024px](apple-design-audit/calculator-1024.jpg), [lab dashboard on phone](apple-design-audit/lab-mobile.jpg), [utilities on phone](apple-design-audit/utilities-mobile.jpg), [manual on phone](apple-design-audit/manual-mobile.jpg).
+- Temporary browser probes were removed. No website source was changed. Evidence screenshots: [calculator at 1024px](apple-design-audit/calculator-1024.jpg), [utilities on phone](apple-design-audit/utilities-mobile.jpg), [manual on phone](apple-design-audit/manual-mobile.jpg).
 
 ## Critical
 
