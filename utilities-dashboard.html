@@ -137,7 +137,7 @@ footer{max-width:1200px;margin:0 auto;padding:10px 20px 40px;color:var(--mute);f
 </div>
 <div class="card" style="margin-top:16px">
   <h2>AT&amp;T Fiber watch · home fiber point</h2>
-  <p><span class="tag info">Being built</span> Not available as of 2026-12-29. CPUC "San Mateo - 1" grant, no completion date. Plan when available: AT&amp;T Business Fiber 1 Gig (~$140/mo). Site 2 is fed from the fiber point by 5G radio. Checked automatically on the 14th and 28th at 9:23 AM.</p>
+  <p><span class="tag info">Being built</span> Not available as of 2026-12-29. Update 2027-01-01: the fiber run up the road is complete, but connecting the houses has not started yet. CPUC "San Mateo - 1" grant, no completion date. Plan when available: AT&amp;T Business Fiber 1 Gig (~$140/mo). Site 2 is fed from the fiber point by 5G radio. Checked automatically on the 14th and 28th at 9:23 AM.</p>
 </div>
 </section>
 
@@ -222,7 +222,7 @@ const avg=D.tot/D.days;el(s,'line',{x1:L,x2:L+W,y1:T+H-avg/mx*H,y2:T+H-avg/mx*H,
 $('c-daily').appendChild(s)})();
 // water
 (function(){const v=[['Earlier',93.84],['Earlier',103.13],['Earlier',150.00],['Paid 2026-11-16',146.44],['Due 2026-12-14',100.96],['Due 2027-01-19',75.85]];const w=500,h=200,L=40,T=10,W=440,H=150,s=svg(w,h),mx=175;axis(s,L,T,W,H,mx,25,x=>'$'+x);const bw=W/v.length;
-v.forEach((d,i)=>{const hh=d[1]/mx*H;el(s,'rect',{x:L+i*bw+bw*.2,y:T+H-hh,width:bw*.6,height:hh,fill:i==3?'#c99a1a':'#7fa3e6'});el(s,'text',{x:L+i*bw+bw/2,y:T+H-hh-4,'text-anchor':'middle'},money(d[1]));el(s,'text',{x:L+i*bw+bw/2,y:T+H+15,'text-anchor':'middle'},d[0])});
+v.forEach((d,i)=>{const hh=d[1]/mx*H;el(s,'rect',{x:L+i*bw+bw*.2,y:T+H-hh,width:bw*.6,height:hh,fill:i==3?'#c99a1a':'#7fa3e6'});el(s,'text',{x:L+i*bw+bw/2,y:T+H-hh-4,'text-anchor':'middle'},money(d[1]));d[0].split(' ').forEach((t,k)=>el(s,'text',{x:L+i*bw+bw/2,y:T+H+15+k*13,'text-anchor':'middle'},t))});
 $('c-water').appendChild(s)})();
 // ETF table: contracts end 2028-03-31
 (function(){const t=$('etf');const now=new Date();const e=new Date(now.getTime()+30*864e5);const y0=e.getFullYear(),m0=e.getMonth();const fmt=d=>d.toISOString().slice(0,10);[0,2,5,8,11].forEach((k,i)=>{const y=y0+Math.floor((m0+k)/12),mo=(m0+k)%12;const left=(2028-y)*12+(2-mo);if(left<1)return;const end=new Date(Date.UTC(y,mo+1,0));const nb=new Date(end.getTime()-30*864e5);const lab=`${y}-${String(mo+1).padStart(2,'0')} (notice by ${fmt(nb)})`;const r=t.insertRow();r.innerHTML=`<td>${lab}</td><td class="n">${left}</td><td class="n">$${35*left}</td><td class="n">$${70*left}</td>`;if(70*left>750)r.cells[3].innerHTML+=' <span class="tag bad">&gt;$750</span>'});const c=t.parentNode.querySelector('p');c.insertAdjacentHTML('beforeend',` Rows update automatically from today's date (${fmt(now)}); first row is the earliest month a cancellation can take effect with notice given today.`)})();
