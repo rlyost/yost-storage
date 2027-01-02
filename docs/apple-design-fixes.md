@@ -35,6 +35,5 @@ Safari, actual VoiceOver speech, and OS-level reduced-transparency behavior stil
 ## Updated screenshots
 
 - [Homepage, desktop](apple-design-audit/after-home-desktop.jpg)
-- [Lab dashboard, phone and dark appearance](apple-design-audit/after-lab-mobile-dark.jpg)
 - [Utilities chart and data table, phone](apple-design-audit/after-utilities-chart-mobile.jpg)
 - [PAWS manual, phone](apple-design-audit/after-manual-mobile.jpg)
